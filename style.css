@@ -194,15 +194,20 @@ h1 {
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   padding: 20px;
+  overflow-y: auto;
   background: rgba(0,0,0,0.72);
   backdrop-filter: blur(7px);
 }
 
-.update-card {
+.new-songs-card, .update-card {
   width: min(100%, 390px);
+  flex: 0 0 auto;
   box-sizing: border-box;
   border: 1px solid rgba(212,181,129,0.4);
   border-radius: 14px;
@@ -213,8 +218,14 @@ h1 {
   text-align: center;
 }
 
-.update-card h2 { margin: 6px 0 10px; color: var(--accent-gold); font-size: 30px; }
-.update-card p:not(.update-eyebrow) { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.new-songs-card {
+  padding: 18px 24px;
+  background: linear-gradient(145deg, rgba(48,40,34,0.98), rgba(22,20,20,0.98));
+}
+
+.new-songs-card h2, .update-card h2 { margin: 6px 0 10px; color: var(--accent-gold); font-size: 26px; }
+.new-songs-card p:not(.update-eyebrow), .update-card p:not(.update-eyebrow) { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.update-card { padding: 30px; }
 .update-dismiss {
   margin-top: 12px;
   border: 0;

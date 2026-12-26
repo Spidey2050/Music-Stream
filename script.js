@@ -11,8 +11,8 @@ const playlist = [
   { id: 'fwma5KbLL7I', title: 'So High School', collection: 'Love' },
   { id: 'UdUKBLf9uJQ', title: 'Call It What You Want', collection: 'Love' },
   { id: '8N_j9V8MhLo', title: 'Sweet Nothing', collection: 'Love' },
-  { id: 'EkJ9cPDKMh8', title: 'New Year\'s Day', collection: 'Love' },
   { id: 'qL3NKbMScco', title: 'Paper Rings', collection: 'Love' },
+  { id: 'iMMUAd66vxo', title: 'The Alchemy', collection: 'Love' },
 
   // --- 2. Reputation & Rush ---
   { id: '5wQUXFnyqiI', title: '...Ready For It?', collection: 'Reputation & Rush' },
@@ -27,13 +27,23 @@ const playlist = [
   { id: 'P8T1rUpVdXE', title: 'Cruel Summer', collection: 'Reputation & Rush' },
   { id: 'wXpz9vmWEC4', title: 'The Way I Loved You', collection: 'Reputation & Rush' },
   { id: '9-6YALO0LAs', title: 'Slut!', collection: 'Reputation & Rush' },
+  { id: 'U9qaJLzsfJg', title: 'I Can Do It with a Broken Heart', collection: 'Reputation & Rush' },
+  { id: '751hV_AVPBA', title: 'Who\'s Afraid of Little Old Me?', collection: 'Reputation & Rush' },
+  { id: 'V8Z3CMia6ho', title: 'Guilty as Sin?', collection: 'Reputation & Rush' },
+  { id: 'Ztbree2Vi5I', title: 'But Daddy I Love Him', collection: 'Reputation & Rush' },
 
   // --- 3. Heartbreak & Stories ---
   { id: 'dlBW3Jxv0v4', title: 'All Too Well (10 Minute Version)', collection: 'Heartbreak & Stories' },
   { id: 'W6NUbp38ESM', title: 'Peter', collection: 'Heartbreak & Stories' },
   { id: 'MOxFZwlYnLo', title: 'Champagne Problems', collection: 'Heartbreak & Stories' },
   { id: '6Gmp_B1g0QU', title: 'My Tears Ricochet', collection: 'Heartbreak & Stories' },
-  { id: 'nY3rmAu1Z1U', title: 'Clean', collection: 'Heartbreak & Stories' },
+  { id: 'EkJ9cPDKMh8', title: 'New Year\'s Day', collection: 'Heartbreak & Stories' },
+  { id: 'BjwmAhuY3dA', title: 'loml', collection: 'Heartbreak & Stories' },
+  { id: 'dfFHaKjyyWs', title: 'exile', collection: 'Heartbreak & Stories' },
+  { id: 'a6l0WrwrP8Y', title: 'So Long, London', collection: 'Heartbreak & Stories' },
+  { id: 'YSICoh8-SwY', title: 'The Black Dog', collection: 'Heartbreak & Stories' },
+  { id: 'YOUTUBE_ID', title: 'How Did It End?', collection: 'Heartbreak & Stories' },
+  { id: 'YOUTUBE_ID', title: 'Down Bad', collection: 'Heartbreak & Stories' },
 ];
 
 let currentQueue = [...playlist];
@@ -122,19 +132,19 @@ renderSongList();
 
 const updateModal = document.getElementById('update-modal');
 const updateDismiss = document.getElementById('update-dismiss');
-const updateVersionKey = 'madams-picks-update-v5-seen';
+const newSongsNotice = document.getElementById('new-songs-notice');
+const newSongsNoticeKey = 'madams-picks-new-songs-announcement-v1-seen';
 try {
-  if (!localStorage.getItem(updateVersionKey)) updateModal.hidden = false;
+  if (!localStorage.getItem(newSongsNoticeKey)) {
+    newSongsNotice.hidden = false;
+    localStorage.setItem(newSongsNoticeKey, 'true');
+  }
 } catch (error) {
-  updateModal.hidden = false;
+  newSongsNotice.hidden = false;
 }
+updateModal.hidden = false;
 updateDismiss.addEventListener('click', () => {
   updateModal.hidden = true;
-  try {
-    localStorage.setItem(updateVersionKey, 'true');
-  } catch (error) {
-    // The announcement can still be dismissed when browser storage is unavailable.
-  }
 });
 
 // On touch devices, using both click + touchend causes each press to run twice.
