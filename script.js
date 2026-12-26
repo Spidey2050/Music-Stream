@@ -1,4 +1,5 @@
 const playlist = [
+  // --- 1. Love ---
   { id: 'rGAS66E9rMQ', title: 'Enchanted', collection: 'Love' },
   { id: 'pcHHyi9Wdts', title: 'Everything Has Changed', collection: 'Love' },
   { id: 'OuFnpmGwg5k', title: 'Invisible String', collection: 'Love' },
@@ -6,12 +7,38 @@ const playlist = [
   { id: 'tgVYh94QH8k', title: 'Lover', collection: 'Love' },
   { id: 'DzCGD9PO1Dg', title: 'Mine', collection: 'Love' },
   { id: 'HkAB1Gavw1Y', title: 'Daylight', collection: 'Love' },
-  { id: 'LfJ_Rx9PTwg', title: 'Timeless', collection: 'Love' }
+  { id: 'LfJ_Rx9PTwg', title: 'Timeless', collection: 'Love' },
+  { id: 'fwma5KbLL7I', title: 'So High School', collection: 'Love' },
+  { id: 'UdUKBLf9uJQ', title: 'Call It What You Want', collection: 'Love' },
+  { id: '8N_j9V8MhLo', title: 'Sweet Nothing', collection: 'Love' },
+  { id: 'EkJ9cPDKMh8', title: 'New Year\'s Day', collection: 'Love' },
+  { id: 'qL3NKbMScco', title: 'Paper Rings', collection: 'Love' },
+
+  // --- 2. Reputation & Rush ---
+  { id: '5wQUXFnyqiI', title: '...Ready For It?', collection: 'Reputation & Rush' },
+  { id: 'Onh75Wgu8rw', title: 'End Game', collection: 'Reputation & Rush' },
+  { id: 'Os0mdp3pX7U', title: 'Don\'t Blame Me', collection: 'Reputation & Rush' },
+  { id: 'ulvQpd3di_w', title: 'Delicate', collection: 'Reputation & Rush' },
+  { id: '8CEc7v9F7vo', title: 'Dancing with Our Hands Tied', collection: 'Reputation & Rush' },
+  { id: 'p66lqFgKx_I', title: 'King of My Heart', collection: 'Reputation & Rush' },
+  { id: 'YSk84jfnk50', title: 'Dress', collection: 'Reputation & Rush' },
+  { id: '9L4CXuth1uA', title: 'Getaway Car', collection: 'Reputation & Rush' },
+  { id: 'D_pYPXgmPCQ', title: 'I Did Something Bad', collection: 'Reputation & Rush' },
+  { id: 'P8T1rUpVdXE', title: 'Cruel Summer', collection: 'Reputation & Rush' },
+  { id: 'wXpz9vmWEC4', title: 'The Way I Loved You', collection: 'Reputation & Rush' },
+  { id: '9-6YALO0LAs', title: 'Slut!', collection: 'Reputation & Rush' },
+
+  // --- 3. Heartbreak & Stories ---
+  { id: 'dlBW3Jxv0v4', title: 'All Too Well (10 Minute Version)', collection: 'Heartbreak & Stories' },
+  { id: 'W6NUbp38ESM', title: 'Peter', collection: 'Heartbreak & Stories' },
+  { id: 'MOxFZwlYnLo', title: 'Champagne Problems', collection: 'Heartbreak & Stories' },
+  { id: '6Gmp_B1g0QU', title: 'My Tears Ricochet', collection: 'Heartbreak & Stories' },
+  { id: 'nY3rmAu1Z1U', title: 'Clean', collection: 'Heartbreak & Stories' },
 ];
 
 let currentQueue = [...playlist];
 let currentIndex = 0;
-let selectedCollection = 'All';
+let selectedCollection = null;
 let player;
 let progressInterval;
 
@@ -34,7 +61,7 @@ function renderCollectionTabs() {
   const collections = [...new Set(playlist.map((song) => song.collection).filter(Boolean))];
   collectionTabsEl.replaceChildren();
 
-  [['All', 'All songs'], ...collections.map((collection) => [collection, collection])].forEach(([collection, label]) => {
+  [[null, 'All songs'], ...collections.map((collection) => [collection, collection])].forEach(([collection, label]) => {
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'collection-tab';
@@ -53,7 +80,7 @@ function renderCollectionTabs() {
 
 function renderSongList() {
   const visibleSongs = playlist.filter((song) => {
-    return selectedCollection === 'All' || song.collection === selectedCollection;
+    return selectedCollection === null || song.collection === selectedCollection;
   });
 
   trackCountEl.textContent = `${visibleSongs.length} ${visibleSongs.length === 1 ? 'song' : 'songs'}`;
@@ -95,7 +122,7 @@ renderSongList();
 
 const updateModal = document.getElementById('update-modal');
 const updateDismiss = document.getElementById('update-dismiss');
-const updateVersionKey = 'madams-picks-update-v3-seen';
+const updateVersionKey = 'madams-picks-update-v4-seen';
 try {
   if (!localStorage.getItem(updateVersionKey)) updateModal.hidden = false;
 } catch (error) {
@@ -219,6 +246,7 @@ function onPlayerStateChange(event) {
   if (event.data === YT.PlayerState.PLAYING) {
     iconPlay.style.display = 'none';
     iconPause.style.display = 'block';
+    clearInterval(progressInterval);
     progressInterval = setInterval(updateProgressBar, 1000);
   } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.UNSTARTED) {
     iconPlay.style.display = 'block';
