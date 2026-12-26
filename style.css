@@ -156,30 +156,6 @@ h1 {
   background: var(--accent-gold);
 }
 
-.song-search-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-}
-
-.song-search {
-  box-sizing: border-box;
-  width: 100%;
-  margin-bottom: 10px;
-  border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 8px;
-  padding: 10px 12px;
-  outline: none;
-  color: var(--text-main);
-  background: rgba(0,0,0,0.22);
-  font: 13px sans-serif;
-}
-
-.song-search:focus { border-color: var(--accent-gold); }
-.song-search::placeholder { color: rgba(255,255,255,0.5); }
-
 .song-list {
   display: grid;
   gap: 5px;

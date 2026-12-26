@@ -12,7 +12,6 @@ const playlist = [
 let currentQueue = [...playlist];
 let currentIndex = 0;
 let selectedCollection = 'All';
-let searchTerm = '';
 let player;
 let progressInterval;
 
@@ -28,7 +27,6 @@ const playPauseBtn = document.getElementById('playPauseBtn');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const songListEl = document.getElementById('song-list');
-const songSearchEl = document.getElementById('song-search');
 const trackCountEl = document.getElementById('track-count');
 const collectionTabsEl = document.getElementById('collection-tabs');
 
@@ -55,8 +53,7 @@ function renderCollectionTabs() {
 
 function renderSongList() {
   const visibleSongs = playlist.filter((song) => {
-    const matchesCollection = selectedCollection === 'All' || song.collection === selectedCollection;
-    return matchesCollection && song.title.toLowerCase().includes(searchTerm);
+    return selectedCollection === 'All' || song.collection === selectedCollection;
   });
 
   trackCountEl.textContent = `${visibleSongs.length} ${visibleSongs.length === 1 ? 'song' : 'songs'}`;
@@ -65,7 +62,7 @@ function renderSongList() {
   if (!visibleSongs.length) {
     const emptyMessage = document.createElement('p');
     emptyMessage.className = 'empty-library';
-    emptyMessage.textContent = 'No songs match your search.';
+    emptyMessage.textContent = 'No songs in this collection yet.';
     songListEl.append(emptyMessage);
     return;
   }
@@ -93,11 +90,6 @@ function playSong(songIndex, queue = playlist) {
 }
 
 renderCollectionTabs();
-
-songSearchEl.addEventListener('input', () => {
-  searchTerm = songSearchEl.value.trim().toLowerCase();
-  renderSongList();
-});
 
 renderSongList();
 
