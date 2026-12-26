@@ -1,15 +1,18 @@
 const playlist = [
-  { id: 'rGAS66E9rMQ', title: 'Enchanted' },
-  { id: 'pcHHyi9Wdts', title: 'Everything has changed' },
-  { id: 'OuFnpmGwg5k', title: 'invisible string' },
-  { id: 'x3Ipm2gI1bM', title: 'You Are In Love' },
-  { id: 'tgVYh94QH8k', title: 'Lover' },
-  { id: 'DzCGD9PO1Dg', title: 'MINE' }, 
-  { id: 'HkAB1Gavw1Y', title: 'Daylight' },
-  { id: 'LfJ_Rx9PTwg', title: 'Timeless' }
+  { id: 'rGAS66E9rMQ', title: 'Enchanted', collection: 'Love' },
+  { id: 'pcHHyi9Wdts', title: 'Everything Has Changed', collection: 'Love' },
+  { id: 'OuFnpmGwg5k', title: 'Invisible String', collection: 'Love' },
+  { id: 'x3Ipm2gI1bM', title: 'You Are in Love', collection: 'Love' },
+  { id: 'tgVYh94QH8k', title: 'Lover', collection: 'Love' },
+  { id: 'DzCGD9PO1Dg', title: 'Mine', collection: 'Love' },
+  { id: 'HkAB1Gavw1Y', title: 'Daylight', collection: 'Love' },
+  { id: 'LfJ_Rx9PTwg', title: 'Timeless', collection: 'Love' }
 ];
 
+let currentQueue = [...playlist];
 let currentIndex = 0;
+let selectedCollection = 'All';
+let searchTerm = '';
 let player;
 let progressInterval;
 
@@ -24,6 +27,96 @@ const clockEl = document.getElementById('clock');
 const playPauseBtn = document.getElementById('playPauseBtn');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
+const songListEl = document.getElementById('song-list');
+const songSearchEl = document.getElementById('song-search');
+const trackCountEl = document.getElementById('track-count');
+const collectionTabsEl = document.getElementById('collection-tabs');
+
+function renderCollectionTabs() {
+  const collections = [...new Set(playlist.map((song) => song.collection).filter(Boolean))];
+  collectionTabsEl.replaceChildren();
+
+  [['All', 'All songs'], ...collections.map((collection) => [collection, collection])].forEach(([collection, label]) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'collection-tab';
+    tab.dataset.collection = collection;
+    tab.textContent = label;
+    tab.setAttribute('aria-pressed', String(selectedCollection === collection));
+    tab.classList.toggle('active', selectedCollection === collection);
+    tab.addEventListener('click', () => {
+      selectedCollection = collection;
+      renderCollectionTabs();
+      renderSongList();
+    });
+    collectionTabsEl.append(tab);
+  });
+}
+
+function renderSongList() {
+  const visibleSongs = playlist.filter((song) => {
+    const matchesCollection = selectedCollection === 'All' || song.collection === selectedCollection;
+    return matchesCollection && song.title.toLowerCase().includes(searchTerm);
+  });
+
+  trackCountEl.textContent = `${visibleSongs.length} ${visibleSongs.length === 1 ? 'song' : 'songs'}`;
+  songListEl.replaceChildren();
+
+  if (!visibleSongs.length) {
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'empty-library';
+    emptyMessage.textContent = 'No songs match your search.';
+    songListEl.append(emptyMessage);
+    return;
+  }
+
+  visibleSongs.forEach((song) => {
+    const songIndex = playlist.indexOf(song);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'song-row';
+    button.setAttribute('aria-current', currentQueue[currentIndex] === song ? 'true' : 'false');
+    button.innerHTML = '<span class="song-row-play" aria-hidden="true">▶</span><span class="song-row-title"></span><span class="song-row-collection"></span>';
+    button.querySelector('.song-row-title').textContent = song.title;
+    button.querySelector('.song-row-collection').textContent = song.collection;
+    button.addEventListener('click', () => playSong(songIndex, visibleSongs));
+    songListEl.append(button);
+  });
+}
+
+function playSong(songIndex, queue = playlist) {
+  currentQueue = [...queue];
+  currentIndex = currentQueue.findIndex((song) => song.id === playlist[songIndex].id);
+  if (currentIndex < 0) currentIndex = 0;
+  loadNewTrack();
+  if (player && player.playVideo) player.playVideo();
+}
+
+renderCollectionTabs();
+
+songSearchEl.addEventListener('input', () => {
+  searchTerm = songSearchEl.value.trim().toLowerCase();
+  renderSongList();
+});
+
+renderSongList();
+
+const updateModal = document.getElementById('update-modal');
+const updateDismiss = document.getElementById('update-dismiss');
+const updateVersionKey = 'madams-picks-update-v3-seen';
+try {
+  if (!localStorage.getItem(updateVersionKey)) updateModal.hidden = false;
+} catch (error) {
+  updateModal.hidden = false;
+}
+updateDismiss.addEventListener('click', () => {
+  updateModal.hidden = true;
+  try {
+    localStorage.setItem(updateVersionKey, 'true');
+  } catch (error) {
+    // The announcement can still be dismissed when browser storage is unavailable.
+  }
+});
 
 // On touch devices, using both click + touchend causes each press to run twice.
 const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -91,7 +184,7 @@ function onYouTubeIframeAPIReady() {
   player = new YT.Player('player', {
     height: playerHeight,
     width: playerWidth,
-    videoId: playlist[currentIndex].id,
+    videoId: currentQueue[currentIndex].id,
     host: 'https://www.youtube-nocookie.com', // Bypasses ad-blocker network restrictions
     playerVars: { 
       'controls': 0, 
@@ -111,7 +204,11 @@ function onYouTubeIframeAPIReady() {
 }
 
 function onPlayerReady() {
-  titleEl.textContent = playlist[currentIndex].title;
+  titleEl.textContent = currentQueue[currentIndex].title;
+  if (currentQueue[currentIndex] !== playlist[0] && player.cueVideoById) {
+    player.cueVideoById(currentQueue[currentIndex].id);
+  }
+  renderSongList();
 }
 
 // The Diagnostic Tool: Alerts you if a record label blocks the video
@@ -149,25 +246,26 @@ function playPauseToggle() {
 }
 
 function prevTrack() {
-  currentIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+  currentIndex = (currentIndex - 1 + currentQueue.length) % currentQueue.length;
   loadNewTrack();
 }
 
 function nextTrack() {
-  currentIndex = (currentIndex + 1) % playlist.length;
+  currentIndex = (currentIndex + 1) % currentQueue.length;
   loadNewTrack();
 }
 
 function loadNewTrack() {
-  titleEl.textContent = playlist[currentIndex].title;
+  titleEl.textContent = currentQueue[currentIndex].title;
   progressFill.style.width = '0%';
   timeCurrent.textContent = '0:00';
   iconPlay.style.display = 'block';
   iconPause.style.display = 'none';
   
-  if(player && player.loadVideoById) {
-    player.loadVideoById(playlist[currentIndex].id);
+  if (player && player.loadVideoById) {
+    player.loadVideoById(currentQueue[currentIndex].id);
   }
+  renderSongList();
 }
 
 function updateProgressBar() {

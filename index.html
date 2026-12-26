@@ -40,8 +40,31 @@
           <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
         </button>
       </div>
+      
+        <section class="library" aria-labelledby="library-heading">
+          <div class="library-heading-row">
+            <div>
+              <p class="library-eyebrow">THE LIBRARY</p>
+              <h2 id="library-heading">Find your next song</h2>
+            </div>
+            <span class="track-count" id="track-count"></span>
+          </div>
+          <div class="collection-tabs" id="collection-tabs" role="group" aria-label="Song collections"></div>
+          <label class="song-search-label" for="song-search">Search the library</label>
+          <input id="song-search" class="song-search" type="search" placeholder="Search songs…" autocomplete="off">
+          <div class="song-list" id="song-list" aria-label="Available songs"></div>
+        </section>
     </div>
   </div>
+
+    <div class="update-modal" id="update-modal" role="dialog" aria-modal="true" aria-labelledby="update-title" hidden>
+      <div class="update-card">
+        <p class="update-eyebrow">A LITTLE UPDATE</p>
+        <h2 id="update-title">More songs, more love</h2>
+        <p>The library has grown. Browse the collections, or pick any song from the full list.</p>
+        <button class="update-dismiss" id="update-dismiss" type="button">Let’s listen</button>
+      </div>
+    </div>
 
   <!-- Live Clock -->
   <div class="live-clock" id="clock">00:00 AM</div>

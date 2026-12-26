@@ -51,7 +51,9 @@ A beautiful, ambient music player featuring Taylor Swift's most iconic tracks wi
 
 ## 🎨 Customization
 
-- **Edit Playlist:** Modify the `playlist` array inside `script.js` with new 11-character YouTube IDs.
+- **Edit the library:** Modify the `playlist` array inside `script.js`. Each entry has a YouTube video ID, song title, and `collection` name. The collection tabs are generated from those names, so you can create or rename collections just by changing the values in your own source code.
+- **Visitor permissions:** The site only provides controls to search, filter, and play songs. There are no visitor-facing controls to add or remove songs or collections; changes to the library must be made by the site owner in `script.js` and redeployed.
+- **Show the update announcement again:** Change the `updateVersionKey` value in `script.js` whenever you want returning visitors to see the announcement once for a new update.
 - **Update Social Links:** Replace the placeholder `href` URLs in `index.html`.
 - **Change Background:** Replace `Madam.jpeg` with your own image, or update the file path in `style.css`.
 - **Adjust Colors:** Modify the CSS variables inside the `:root` selector in `style.css`.
