@@ -42,8 +42,8 @@ const playlist = [
   { id: 'dfFHaKjyyWs', title: 'exile', collection: 'Heartbreak & Stories' },
   { id: 'a6l0WrwrP8Y', title: 'So Long, London', collection: 'Heartbreak & Stories' },
   { id: 'YSICoh8-SwY', title: 'The Black Dog', collection: 'Heartbreak & Stories' },
-  { id: 'YOUTUBE_ID', title: 'How Did It End?', collection: 'Heartbreak & Stories' },
-  { id: 'YOUTUBE_ID', title: 'Down Bad', collection: 'Heartbreak & Stories' },
+  { id: '5rJ23y5lp6c', title: 'How Did It End?', collection: 'Heartbreak & Stories' },
+  { id: 'bLVmTvi_g7Q', title: 'Down Bad', collection: 'Heartbreak & Stories' },
 ];
 
 let currentQueue = [...playlist];
