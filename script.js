@@ -122,7 +122,7 @@ renderSongList();
 
 const updateModal = document.getElementById('update-modal');
 const updateDismiss = document.getElementById('update-dismiss');
-const updateVersionKey = 'madams-picks-update-v4-seen';
+const updateVersionKey = 'madams-picks-update-v5-seen';
 try {
   if (!localStorage.getItem(updateVersionKey)) updateModal.hidden = false;
 } catch (error) {
