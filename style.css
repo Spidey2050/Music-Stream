@@ -108,10 +108,66 @@ h1 {
 
 .library-heading-row {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
+}
+
+.library-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 50%;
+  color: var(--text-main);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+
+.search-toggle:hover, .search-toggle[aria-expanded="true"] {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.search-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.song-search {
+  margin-bottom: 12px;
+}
+
+.song-search[hidden] {
+  display: none;
+}
+
+.song-search input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text-main);
+  background: rgba(0,0,0,0.28);
+  font: 13px sans-serif;
+}
+
+.song-search input::placeholder {
+  color: var(--text-muted);
 }
 
 .library-eyebrow, .update-eyebrow {
@@ -569,8 +625,6 @@ h1 {
   }
 }
 
-/* --- THE NEW CLOAKING DEVICE --- */
-/* Using 0.01 opacity prevents Chrome from freezing the frame to save RAM */
 .video-cloak {
   position: absolute;
   top: 0;

@@ -40,14 +40,22 @@
           <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
         </button>
       </div>
-      
+
         <section class="library" aria-labelledby="library-heading">
           <div class="library-heading-row">
             <div>
               <p class="library-eyebrow">THE LIBRARY</p>
               <h2 id="library-heading">Find your next song</h2>
             </div>
-            <span class="track-count" id="track-count"></span>
+            <div class="library-heading-actions">
+              <span class="track-count" id="track-count"></span>
+              <button class="search-toggle" id="search-toggle" type="button" aria-label="Search songs" aria-expanded="false" aria-controls="song-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="song-search" id="song-search" hidden>
+            <input id="song-search-input" type="search" placeholder="Search songs..." aria-label="Search songs">
           </div>
           <div class="collection-tabs" id="collection-tabs" role="group" aria-label="Song collections"></div>
           <div class="song-list" id="song-list" aria-label="Available songs"></div>
@@ -86,8 +94,7 @@
     </a>
   </div>
 
-  <!-- The Security Cloak for YouTube -->
-  <div class="video-cloak">
+  <div class="video-cloak" aria-hidden="true">
     <div id="player"></div>
   </div>
 

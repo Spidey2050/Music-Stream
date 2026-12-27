@@ -5,7 +5,7 @@
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
 <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
 
-A beautiful, ambient music player featuring Taylor Swift's most iconic tracks with a modern glassmorphism UI design. Built to run seamlessly in the background without standard media player clutter.
+A browser-based music player featuring Taylor Swift tracks with a modern glassmorphism UI. Playback and lock-screen controls depend on the browser and device; uninterrupted background playback is not guaranteed.
 
 ## 🚀 Live Demos
 
@@ -14,7 +14,8 @@ A beautiful, ambient music player featuring Taylor Swift's most iconic tracks wi
 
 ## ✨ Features
 
-- 🎵 **Invisible Audio Engine:** YouTube-powered playlist bypassing standard embedding limits.
+- 🎵 **YouTube IFrame Player:** Plays videos that are available for embedding, with custom playback controls.
+- 📱 **Media Session Controls:** Shows track metadata and playback actions on supported lock screens and media controls. Background playback remains device- and browser-dependent.
 - ⏱️ **Live Clock:** Real-time localized AM/PM display.
 - 🎨 **Glassmorphism UI:** Modern frosted-glass aesthetic (`backdrop-filter`) that complements the background art.
 - ▶️ **Custom Controls:** Fully functional Play/Pause, Next, and Previous functions.
@@ -27,7 +28,7 @@ A beautiful, ambient music player featuring Taylor Swift's most iconic tracks wi
 - **HTML5:** Semantic structure.
 - **CSS3:** Custom variables, flexbox, CSS cloaking techniques.
 - **Vanilla JavaScript:** State management, DOM manipulation, clock logic.
-- **YouTube IFrame API:** Background audio playback integration.
+- **YouTube IFrame API:** Embeds and controls YouTube videos.
 - **Google Fonts:** Playfair Display for editorial typography.
 
 ## ⚙️ Getting Started

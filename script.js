@@ -1,6 +1,6 @@
 const playlist = [
   // --- 1. Love ---
-  { id: 'rGAS66E9rMQ', title: 'Enchanted', collection: 'Love' },
+  { id: '96N51tUchHE', title: 'Enchanted', collection: 'Love' },
   { id: 'pcHHyi9Wdts', title: 'Everything Has Changed', collection: 'Love' },
   { id: 'OuFnpmGwg5k', title: 'Invisible String', collection: 'Love' },
   { id: 'x3Ipm2gI1bM', title: 'You Are in Love', collection: 'Love' },
@@ -24,7 +24,7 @@ const playlist = [
   { id: 'YSk84jfnk50', title: 'Dress', collection: 'Reputation & Rush' },
   { id: '9L4CXuth1uA', title: 'Getaway Car', collection: 'Reputation & Rush' },
   { id: 'D_pYPXgmPCQ', title: 'I Did Something Bad', collection: 'Reputation & Rush' },
-  { id: 'P8T1rUpVdXE', title: 'Cruel Summer', collection: 'Reputation & Rush' },
+  { id: 'i1JrNPUnEIo', title: 'Cruel Summer', collection: 'Reputation & Rush' },
   { id: 'wXpz9vmWEC4', title: 'The Way I Loved You', collection: 'Reputation & Rush' },
   { id: '9-6YALO0LAs', title: 'Slut!', collection: 'Reputation & Rush' },
   { id: 'U9qaJLzsfJg', title: 'I Can Do It with a Broken Heart', collection: 'Reputation & Rush' },
@@ -49,6 +49,7 @@ const playlist = [
 let currentQueue = [...playlist];
 let currentIndex = 0;
 let selectedCollection = null;
+let searchQuery = '';
 let player;
 let progressInterval;
 
@@ -66,6 +67,9 @@ const nextBtn = document.getElementById('nextBtn');
 const songListEl = document.getElementById('song-list');
 const trackCountEl = document.getElementById('track-count');
 const collectionTabsEl = document.getElementById('collection-tabs');
+const searchToggle = document.getElementById('search-toggle');
+const songSearch = document.getElementById('song-search');
+const songSearchInput = document.getElementById('song-search-input');
 
 function renderCollectionTabs() {
   const collections = [...new Set(playlist.map((song) => song.collection).filter(Boolean))];
@@ -89,8 +93,11 @@ function renderCollectionTabs() {
 }
 
 function renderSongList() {
+  const query = searchQuery.trim().toLowerCase();
   const visibleSongs = playlist.filter((song) => {
-    return selectedCollection === null || song.collection === selectedCollection;
+    const matchesCollection = selectedCollection === null || song.collection === selectedCollection;
+    const matchesSearch = !query || `${song.title} ${song.collection}`.toLowerCase().includes(query);
+    return matchesCollection && matchesSearch;
   });
 
   trackCountEl.textContent = `${visibleSongs.length} ${visibleSongs.length === 1 ? 'song' : 'songs'}`;
@@ -99,7 +106,7 @@ function renderSongList() {
   if (!visibleSongs.length) {
     const emptyMessage = document.createElement('p');
     emptyMessage.className = 'empty-library';
-    emptyMessage.textContent = 'No songs in this collection yet.';
+    emptyMessage.textContent = searchQuery ? 'No songs match your search.' : 'No songs in this collection yet.';
     songListEl.append(emptyMessage);
     return;
   }
@@ -118,11 +125,53 @@ function renderSongList() {
   });
 }
 
+function closeSongSearch() {
+  if (songSearch.hidden) return;
+
+  searchToggle.setAttribute('aria-expanded', 'false');
+  searchToggle.setAttribute('aria-label', 'Search songs');
+  songSearch.hidden = true;
+  songSearchInput.value = '';
+  searchQuery = '';
+  renderSongList();
+}
+
+searchToggle.addEventListener('click', () => {
+  if (searchToggle.getAttribute('aria-expanded') === 'true') {
+    closeSongSearch();
+    return;
+  }
+
+  searchToggle.setAttribute('aria-expanded', 'true');
+  searchToggle.setAttribute('aria-label', 'Close song search');
+  songSearch.hidden = false;
+  songSearchInput.focus();
+});
+
+document.addEventListener('click', (event) => {
+  if (event.target instanceof Element && !event.target.closest('.library')) {
+    closeSongSearch();
+  }
+});
+
+songSearchInput.addEventListener('input', () => {
+  searchQuery = songSearchInput.value;
+  renderSongList();
+});
+
+songSearchInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeSongSearch();
+    searchToggle.focus();
+  }
+});
+
 function playSong(songIndex, queue = playlist) {
   currentQueue = [...queue];
   currentIndex = currentQueue.findIndex((song) => song.id === playlist[songIndex].id);
   if (currentIndex < 0) currentIndex = 0;
   loadNewTrack();
+  closeSongSearch();
   if (player && player.playVideo) player.playVideo();
 }
 
@@ -206,13 +255,9 @@ const firstScriptTag = document.getElementsByTagName('script')[0];
 firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
 function onYouTubeIframeAPIReady() {
-  // Responsive player dimensions based on screen size
-  const playerWidth = window.innerWidth > 480 ? '200' : '0';
-  const playerHeight = window.innerWidth > 480 ? '200' : '0';
-  
   player = new YT.Player('player', {
-    height: playerHeight,
-    width: playerWidth,
+    height: '200',
+    width: '200',
     videoId: currentQueue[currentIndex].id,
     host: 'https://www.youtube-nocookie.com', // Bypasses ad-blocker network restrictions
     playerVars: { 
@@ -234,6 +279,7 @@ function onYouTubeIframeAPIReady() {
 
 function onPlayerReady() {
   titleEl.textContent = currentQueue[currentIndex].title;
+  updateMediaSessionMetadata();
   if (currentQueue[currentIndex] !== playlist[0] && player.cueVideoById) {
     player.cueVideoById(currentQueue[currentIndex].id);
   }
@@ -243,9 +289,7 @@ function onPlayerReady() {
 // The Diagnostic Tool: Alerts you if a record label blocks the video
 function onPlayerError(event) {
   console.error("YouTube API Error Code:", event.data);
-  if (event.data === 150 || event.data === 101) {
-    alert("Error 150: The record label disabled external embedding for this specific video. You have to find a different YouTube ID for this song!");
-  }
+  setMediaPlaybackState('none');
 }
 
 function onPlayerStateChange(event) {
@@ -254,11 +298,13 @@ function onPlayerStateChange(event) {
   }
   
   if (event.data === YT.PlayerState.PLAYING) {
+    setMediaPlaybackState('playing');
     iconPlay.style.display = 'none';
     iconPause.style.display = 'block';
     clearInterval(progressInterval);
     progressInterval = setInterval(updateProgressBar, 1000);
   } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.UNSTARTED) {
+    setMediaPlaybackState('paused');
     iconPlay.style.display = 'block';
     iconPause.style.display = 'none';
     clearInterval(progressInterval);
@@ -287,6 +333,7 @@ function nextTrack() {
 
 function loadNewTrack() {
   titleEl.textContent = currentQueue[currentIndex].title;
+  updateMediaSessionMetadata();
   progressFill.style.width = '0%';
   timeCurrent.textContent = '0:00';
   iconPlay.style.display = 'block';
@@ -315,4 +362,41 @@ function formatTime(time) {
   const minutes = Math.floor(time / 60);
   const seconds = Math.floor(time % 60);
   return minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+}
+
+function updateMediaSessionMetadata() {
+  if (!('mediaSession' in navigator) || !('MediaMetadata' in window)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: currentQueue[currentIndex].title,
+    artist: 'Taylor Swift',
+    album: currentQueue[currentIndex].collection
+  });
+}
+
+function setMediaPlaybackState(state) {
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.playbackState = state;
+  }
+}
+
+function registerMediaSessionAction(action, handler) {
+  const mediaSession = navigator.mediaSession;
+  if (!mediaSession || typeof mediaSession.setActionHandler !== 'function') return;
+
+  try {
+    mediaSession.setActionHandler(action, handler);
+  } catch (error) {
+    console.warn(`Media session action "${action}" is not supported.`, error);
+  }
+}
+
+if ('mediaSession' in navigator) {
+  registerMediaSessionAction('play', () => {
+    if (player && player.playVideo) player.playVideo();
+  });
+  registerMediaSessionAction('pause', () => {
+    if (player && player.pauseVideo) player.pauseVideo();
+  });
+  registerMediaSessionAction('previoustrack', prevTrack);
+  registerMediaSessionAction('nexttrack', nextTrack);
 }
