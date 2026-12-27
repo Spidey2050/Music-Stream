@@ -378,7 +378,8 @@ function onPlayerStateChange(event) {
     clearInterval(progressInterval);
     progressInterval = setInterval(updateProgressBar, 1000);
   } else if (event.data === YT.PlayerState.BUFFERING) {
-    youtubePlayerSection.hidden = true;
+    youtubePlayerSection.hidden = false;
+    youtubePlayerViewport.hidden = false;
   } else if (event.data === YT.PlayerState.PAUSED ||
       event.data === YT.PlayerState.CUED ||
       event.data === YT.PlayerState.UNSTARTED) {
