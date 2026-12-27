@@ -46,7 +46,7 @@ A browser-based music player featuring Taylor Swift tracks with a modern glassmo
 ```plaintext
 ├── index.html      # Main HTML file with UI structure
 ├── script.js       # JavaScript for player engine and logic
-├── style.css       # Styling, animations, and security cloaking
+├── style.css       # Styling, animations, and YouTube player layout
 └── Madam.jpeg      # Dynamic background artwork
 ```
 
@@ -54,7 +54,7 @@ A browser-based music player featuring Taylor Swift tracks with a modern glassmo
 
 - **Edit the library:** Modify the `playlist` array inside `script.js`. Each entry has a YouTube video ID, song title, and `collection` name. The collection tabs are generated from those names, so you can create or rename collections just by changing the values in your own source code.
 - **Visitor permissions:** Visitors can filter collections and play songs. There are no visitor-facing controls to add or remove songs or collections; changes to the library must be made by the site owner in `script.js` and redeployed.
-- **Show the update announcement again:** Change the `updateVersionKey` value in `script.js` whenever you want returning visitors to see the announcement once for a new update.
+- **Show the new-songs notice again:** Change the `newSongsNoticeKey` value in `script.js` whenever you want returning visitors to see the notice again.
 - **Update Social Links:** Replace the placeholder `href` URLs in `index.html`.
 - **Change Background:** Replace `Madam.jpeg` with your own image, or update the file path in `style.css`.
 - **Adjust Colors:** Modify the CSS variables inside the `:root` selector in `style.css`.

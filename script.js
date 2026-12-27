@@ -360,7 +360,6 @@ function onPlayerError(event) {
   setMediaPlaybackState('none');
   iconPlay.style.display = 'block';
   iconPause.style.display = 'none';
-  setYouTubeStatus('This video cannot be played here. Choose another song.');
 }
 
 function onPlayerStateChange(event) {
