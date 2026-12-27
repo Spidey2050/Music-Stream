@@ -494,6 +494,10 @@ h1 {
 
 /* MOBILE DEVICES (480px and below) */
 @media (max-width: 480px) {
+  html {
+    overscroll-behavior-y: none;
+  }
+
   body {
     background: #0b0c10;
     justify-content: center;
@@ -503,7 +507,10 @@ h1 {
   body::before {
     position: fixed;
     inset: 0;
-    background: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.55) 100%), url('Madam.jpeg') left center / auto 100vh no-repeat;
+    background-image: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.55) 100%), url('Madam.jpeg');
+    background-position: left top, left top;
+    background-size: 100% 100%, auto 100vh;
+    background-repeat: no-repeat, no-repeat;
   }
   
   .ui-container {
@@ -602,6 +609,18 @@ h1 {
   }
 }
 
+@supports (height: 100svh) {
+  @media (max-width: 480px) {
+    body {
+      min-height: 100svh;
+    }
+
+    body::before {
+      background-size: 100% 100%, auto 100svh;
+    }
+  }
+}
+
 /* VERY SMALL DEVICES (Under 360px) */
 @media (max-width: 360px) {
   h1 {
@@ -625,14 +644,18 @@ h1 {
   }
 }
 
-.video-cloak {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
+.youtube-player {
+  width: 200px;
+  height: 200px;
+  margin: 18px auto;
   overflow: hidden;
-  opacity: 0.01;
-  z-index: -100;
-  pointer-events: none;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  background: #000;
+}
+
+.youtube-player iframe {
+  display: block;
+  width: 200px;
+  height: 200px;
 }
