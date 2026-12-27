@@ -5,7 +5,7 @@
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
 <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
 
-A browser-based music player featuring Taylor Swift tracks with a modern glassmorphism UI. Playback and lock-screen controls depend on the browser and device; uninterrupted background playback is not guaranteed.
+A browser-based music player featuring Taylor Swift tracks with a modern glassmorphism UI. It plays YouTube videos through the official IFrame Player API. Background playback depends on the browser and device and is not guaranteed.
 
 ## 🚀 Live Demos
 
@@ -14,7 +14,7 @@ A browser-based music player featuring Taylor Swift tracks with a modern glassmo
 
 ## ✨ Features
 
-- 🎵 **YouTube IFrame Player:** Plays videos that are available for embedding, with custom playback controls.
+- 🎵 **YouTube IFrame Player:** Shows the embedded player only during playback, with custom playback controls.
 - 📱 **Media Session Controls:** Shows track metadata and playback actions on supported lock screens and media controls. Background playback remains device- and browser-dependent.
 - ⏱️ **Live Clock:** Real-time localized AM/PM display.
 - 🎨 **Glassmorphism UI:** Modern frosted-glass aesthetic (`backdrop-filter`) that complements the background art.
@@ -26,7 +26,7 @@ A browser-based music player featuring Taylor Swift tracks with a modern glassmo
 ## 🛠️ Technologies Used
 
 - **HTML5:** Semantic structure.
-- **CSS3:** Custom variables, flexbox, CSS cloaking techniques.
+- **CSS3:** Custom variables, flexbox, responsive layouts, and background effects.
 - **Vanilla JavaScript:** State management, DOM manipulation, clock logic.
 - **YouTube IFrame API:** Embeds and controls YouTube videos.
 - **Google Fonts:** Playfair Display for editorial typography.
@@ -39,7 +39,7 @@ A browser-based music player featuring Taylor Swift tracks with a modern glassmo
    ```
 2. Open the project folder in VS Code.
 3. Start a local server (for example, Live Server) to bypass CORS restrictions.
-4. Enjoy the music.
+4. Enjoy the music. Some YouTube videos may not be available for embedding.
 
 ## 📂 Project Structure
 
@@ -58,6 +58,7 @@ A browser-based music player featuring Taylor Swift tracks with a modern glassmo
 - **Update Social Links:** Replace the placeholder `href` URLs in `index.html`.
 - **Change Background:** Replace `Madam.jpeg` with your own image, or update the file path in `style.css`.
 - **Adjust Colors:** Modify the CSS variables inside the `:root` selector in `style.css`.
+
 
 ## 📜 License
 
